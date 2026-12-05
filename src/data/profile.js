@@ -28,16 +28,16 @@ export const profileData = {
 
   heroStats: [
     {
-      value: "SUTD '29",
-      label: "Year 1 Undergraduate · Incoming CSD Pillar",
+      value: "SUTD '30",
+      label: "Year 1 Undergraduate · Incoming CSD Pillar ('26–'30)",
     },
     {
-      value: "Oracle SG",
-      label: "Apps Solution Engineer Intern · CX & REST APIs",
+      value: "Ex-Oracle Intern",
+      label: "Apps Solution Engineer · Oracle SG ('23–'24)",
     },
     {
-      value: "SportSG",
-      label: "Executive AI & Analytics Commendation",
+      value: "SportSG FYP '23",
+      label: "Final Year Project w/ Sport Singapore (2023)",
     },
     {
       value: "4× Certified",
@@ -48,7 +48,7 @@ export const profileData = {
   about: {
     paragraphs: [
       "I am a Year 1 Undergraduate at the Singapore University of Technology and Design (SUTD), preparing to specialize in the Computer Science and Design (CSD) pillar in Year 2. Prior to university, I graduated from Singapore Polytechnic with a Diploma in Applied AI & Analytics, building a strong technical foundation across machine learning, data engineering, and full-stack software development.",
-      "Across industry and client engagements—as an Apps Solution Engineer Intern at Oracle Singapore and as a lead AI developer on a commended Final Year Project with Sport Singapore—I enjoy turning complex, messy data into intuitive applications and executive-ready decision systems.",
+      "Across industry and client engagements—previously as an Apps Solution Engineer Intern at Oracle Singapore and as a lead AI developer on a commended Final Year Project with Sport Singapore—I enjoy turning complex, messy data into intuitive applications and executive-ready decision systems.",
       "Having completed my full-time National Service as a 3rd Sergeant (3SG) Transport Specialist in the Singapore Armed Forces, I bring junior commander leadership, operational discipline, and calm adaptability into collaborative engineering teams.",
     ],
 
@@ -120,7 +120,7 @@ export const profileData = {
 
     education: [
       {
-        period: "2026 – Present",
+        period: "2026 – 2030 (Expected)",
         degree: "Bachelor of Engineering — Computer Science and Design (CSD) Track",
         institution: "Singapore University of Technology and Design (SUTD)",
         logo: "./images/sutd_mark.svg",
