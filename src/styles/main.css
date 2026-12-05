@@ -1571,35 +1571,53 @@ a {
   transform: scale(1.045);
 }
 
-/* Tailored 5-tile Bento Slots honoring actual Oracle photo aspect ratios */
+/* Tailored 5-tile Bento Slots honoring actual Oracle landscape aspect ratios */
 .bento-slot-1 {
   grid-column: span 5;
-  grid-row: span 2;
-  min-height: 360px;
+  grid-row: auto;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
 }
 
 .bento-slot-1 img {
-  object-position: center 20%;
+  object-position: 24% 34%;
 }
 
 .bento-slot-2 {
   grid-column: span 7;
-  aspect-ratio: 16 / 7.8;
+  aspect-ratio: 28 / 15;
+  height: 100%;
+}
+
+.bento-slot-2 img {
+  object-position: center 34%;
 }
 
 .bento-slot-3 {
-  grid-column: span 7;
-  aspect-ratio: 16 / 8.6;
+  grid-column: span 4;
+  aspect-ratio: 16 / 9.4;
+}
+
+.bento-slot-3 img {
+  object-position: center 30%;
 }
 
 .bento-slot-4 {
-  grid-column: span 6;
-  aspect-ratio: 16 / 8.2;
+  grid-column: span 4;
+  aspect-ratio: 16 / 9.4;
+}
+
+.bento-slot-4 img {
+  object-position: 20% 38%;
 }
 
 .bento-slot-5 {
-  grid-column: span 6;
-  aspect-ratio: 16 / 8.2;
+  grid-column: span 4;
+  aspect-ratio: 16 / 9.4;
+}
+
+.bento-slot-5 img {
+  object-position: center 36%;
 }
 
 .bento-zoom-chip {
@@ -1901,9 +1919,9 @@ a {
 /* Project Media Showcase (Poster + 16:9 Video + Team Photos) */
 .project-media-layout {
   display: grid;
-  grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.35fr);
+  grid-template-columns: minmax(290px, 0.82fr) minmax(0, 1.32fr);
   gap: 20px;
-  align-items: stretch;
+  align-items: start;
 }
 
 .media-poster-card,
@@ -1925,15 +1943,18 @@ a {
 }
 
 .poster-trigger {
-  flex: 1;
-  min-height: 420px;
+  aspect-ratio: 903 / 1280;
+  min-height: 0;
+  padding: 10px;
+  background: var(--surface-inset);
 }
 
 .poster-trigger img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top center;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 8px;
   transition: transform 0.45s var(--ease-out);
 }
 
@@ -2887,7 +2908,8 @@ a {
 
   .poster-trigger {
     min-height: 0;
-    aspect-ratio: 903 / 1120;
+    aspect-ratio: 903 / 1280;
+    max-height: 680px;
   }
 
   .milestones-grid,
@@ -2918,7 +2940,7 @@ a {
     grid-column: span 2;
     grid-row: auto;
     min-height: 0;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
   }
 
   .bento-slot-2,
@@ -2926,7 +2948,9 @@ a {
   .bento-slot-4,
   .bento-slot-5 {
     grid-column: span 1;
-    aspect-ratio: 16 / 10;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9.5;
   }
 
   .secondary-exp-grid,
@@ -2974,13 +2998,19 @@ a {
     grid-template-columns: 1fr;
   }
 
-  .bento-slot-1,
+  .bento-slot-1 {
+    grid-column: span 1;
+    aspect-ratio: 4 / 3;
+  }
+
   .bento-slot-2,
   .bento-slot-3,
   .bento-slot-4,
   .bento-slot-5 {
     grid-column: span 1;
-    aspect-ratio: 16 / 10.5;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9.2;
   }
 
   .segmented-tabs {
