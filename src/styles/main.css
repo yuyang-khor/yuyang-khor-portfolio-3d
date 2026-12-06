@@ -3126,3 +3126,11 @@ a {
   .mono-pill { white-space: normal; }
   .section-title { overflow-wrap: anywhere; }
 }
+
+@media (min-width: 48rem) {
+  .video-showcase-card {
+    width: min(100%, 40rem, 80vh);
+    justify-self: center;
+    align-self: center;
+  }
+}
