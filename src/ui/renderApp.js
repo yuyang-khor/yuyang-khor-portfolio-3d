@@ -1,3 +1,4 @@
+import '../styles/gym-journey.css';
 import { sportalyticsSummary, sportalyticsPhotos } from '../data/sportalytics.js';
 import { icon, renderMonogramSVG } from './icons.js';
 import { createModalController } from './lightbox.js';
@@ -589,6 +590,16 @@ export function mountPortfolioUI(rootElement, profileData = {}, callbacks = {}) 
                   data-tab-panel="passions"
                   hidden
                 >
+                  <section class="gym-journey" aria-labelledby="gym-journey-title">
+                    <h3 id="gym-journey-title">My gym journey</h3>
+                    <p>I started going to the gym in 2022. Looking back at these photos is how I notice changes I miss from week to week.</p>
+                    <div class="gym-timeline">
+                      <figure><img loading="lazy" src="./images/strength-training/2019.jpg" alt="Secondary 3, 2019"><figcaption><time>2019</time><h4>Secondary 3</h4><p>Before I started going to the gym.</p></figcaption></figure>
+                      <figure><img loading="lazy" src="./images/strength-training/2022.jpg" alt="Getting started, 2022"><figcaption><time>2022</time><h4>Getting started</h4><p>My first year of strength training.</p></figcaption></figure>
+                      <figure><img loading="lazy" src="./images/strength-training/2023.jpg" alt="One year in, 2023"><figcaption><time>2023</time><h4>One year in</h4><p>A progress photo from June.</p></figcaption></figure>
+                      <figure><img loading="lazy" src="./images/strength-training/2026.jpg" alt="Four years on, 2026"><figcaption><time>2026</time><h4>Four years on</h4><p>An August check-in.</p></figcaption></figure>
+                    </div>
+                  </section>
                   <div class="passions-grid">
                     ${passions
                       .map(

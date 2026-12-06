@@ -1,0 +1,32 @@
+.gym-journey {
+  margin-bottom: 2rem;
+  color: var(--text);
+}
+.gym-journey h3 {
+  margin: 0;
+  color: var(--heading);
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+}
+.gym-journey > p { max-width: 65ch; }
+.gym-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.75rem, 1vw, 1.15rem);
+}
+.gym-timeline figure { margin: 0; }
+.gym-timeline img {
+  width: 100%;
+  aspect-ratio: 258 / 310;
+  object-fit: cover;
+  border-radius: .625rem;
+}
+.gym-timeline figcaption { padding-top: .65rem; }
+.gym-timeline time { color: var(--accent); font-family: var(--font-mono); }
+.gym-timeline h4 { color: var(--heading); margin: .25rem 0; }
+.gym-timeline p { margin: 0; font-size: .9375rem; }
+@media (max-width: 800px) {
+  .gym-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 440px) {
+  .gym-timeline { grid-template-columns: 1fr; }
+}
