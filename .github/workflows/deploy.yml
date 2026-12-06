@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -18,6 +18,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      pages_workflow: ${{ steps.check_pages.outputs.pages_workflow }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,17 +34,68 @@ jobs:
         run: npm ci
 
       - name: Build static production bundle
-        run: npm run build
+        run: |
+          npm run build
+          touch dist/.nojekyll
+
+      - name: Publish dist to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          force_orphan: true
+
+      - name: Check GitHub Pages configuration
+        id: check_pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          HTTP_STATUS=$(curl -s -o /tmp/pages.json -w "%{http_code}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${REPO}/pages" || echo "000")
+          echo "GitHub Pages API HTTP status: ${HTTP_STATUS}"
+
+          if [ "${HTTP_STATUS}" = "200" ]; then
+            BUILD_TYPE=$(node -e "try { const d = JSON.parse(require('fs').readFileSync('/tmp/pages.json','utf8')); process.stdout.write(String(d.build_type || '')); } catch { process.stdout.write(''); }")
+            HTML_URL=$(node -e "try { const d = JSON.parse(require('fs').readFileSync('/tmp/pages.json','utf8')); process.stdout.write(String(d.html_url || '')); } catch { process.stdout.write(''); }")
+            echo "Detected Pages build_type='${BUILD_TYPE}', url='${HTML_URL}'"
+            if [ "${BUILD_TYPE}" = "workflow" ]; then
+              echo "pages_workflow=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "pages_workflow=false" >> "$GITHUB_OUTPUT"
+              {
+                echo "### Published to \`gh-pages\` branch"
+                echo "GitHub Pages is currently configured with \`build_type: ${BUILD_TYPE}\` (${HTML_URL})."
+                echo "Your latest production bundle has been pushed to the \`gh-pages\` branch."
+              } >> "$GITHUB_STEP_SUMMARY"
+            fi
+          else
+            echo "pages_workflow=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### Ready to Activate GitHub Pages (One-Time Repo Setting)"
+              echo "Your production bundle was built and published cleanly to the **\`gh-pages\`** branch!"
+              echo ""
+              echo "To activate the live site at \`https://yuyang-khor.github.io/yuyang-khor-portfolio-3d/\`, open **[Settings -> Pages](https://github.com/${REPO}/settings/pages)** and select either:"
+              echo "- **Deploy from a branch** -> Branch: **\`gh-pages\`** / **\`/ (root)\`** -> **Save** *(instant — \`gh-pages\` is already built!)*, **OR**"
+              echo "- **GitHub Actions** *(then re-run this workflow or push once)*."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Configure GitHub Pages
+        if: steps.check_pages.outputs.pages_workflow == 'true'
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
+        if: steps.check_pages.outputs.pages_workflow == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: './dist'
 
   deploy:
+    if: needs.build.outputs.pages_workflow == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
