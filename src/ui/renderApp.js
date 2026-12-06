@@ -124,6 +124,32 @@ export function mountPortfolioUI(rootElement, profileData = {}, callbacks = {}) 
     }
   });
 
+  const [handoverPhoto, ...teamPhotos] = projectPhotos;
+  const firstPhotoIndex = project.media?.poster?.src ? 1 : 0;
+  function renderProjectPhoto(photo, galleryIdx, attributes = '') {
+    return `
+    <article class="glass-card team-photo-card" ${attributes}>
+      <button
+        type="button"
+        class="media-lightbox-trigger team-photo-trigger"
+        data-project-media="${galleryIdx}"
+        aria-label="Zoom ${escapeHtml(photo.title || 'SportSG Team Photo')}"
+      >
+        <img
+          src="${escapeHtml(photo.src)}"
+          alt="${escapeHtml(photo.title || photo.caption || 'SportSG Team Photo')}"
+          loading="lazy"
+        />
+        <span class="media-zoom-pill">${icon('expand')} Zoom</span>
+      </button>
+      <div class="media-card-caption">
+        <h4>${escapeHtml(photo.title || '')}</h4>
+        <p>${escapeHtml(photo.caption || '')}</p>
+      </div>
+    </article>
+    `;
+  }
+
   // 1. Initialize Theme Immediately
   let currentTheme = getStoredTheme();
   document.documentElement.dataset.theme = currentTheme;
@@ -934,42 +960,20 @@ export function mountPortfolioUI(rootElement, profileData = {}, callbacks = {}) 
                   : ''
               }
 
-              ${
-                projectPhotos.length
-                  ? `
-                <div data-team-gallery>
-                  ${projectPhotos
-                    .map((photo, idx) => {
-                      const galleryIdx = (project.media?.poster?.src ? 1 : 0) + idx;
-                      return `
-                        <article class="glass-card team-photo-card" data-team-slide ${idx ? 'hidden' : ''}>
-                          <button
-                            type="button"
-                            class="media-lightbox-trigger team-photo-trigger"
-                            data-project-media="${galleryIdx}"
-                            aria-label="Zoom ${escapeHtml(photo.title || 'SportSG Team Photo')}"
-                          >
-                            <img
-                              src="${escapeHtml(photo.src)}"
-                              alt="${escapeHtml(photo.title || photo.caption || 'SportSG Team Photo')}"
-                              loading="lazy"
-                            />
-                            <span class="media-zoom-pill">${icon('expand')} Zoom</span>
-                          </button>
-                          <div class="media-card-caption">
-                            <h4>${escapeHtml(photo.title || '')}</h4>
-                            <p>${escapeHtml(photo.caption || '')}</p>
-                          </div>
-                        </article>
-                      `;
-                    })
-                    .join('')}
-                  ${projectPhotos.length > 1 ? `
+              ${handoverPhoto ? renderProjectPhoto(handoverPhoto, firstPhotoIndex) : ''}
+
+              ${teamPhotos.length ? `
+                <section data-team-gallery aria-labelledby="sportalytics-team-heading">
+                  <h3 id="sportalytics-team-heading" class="pillar-title">Project team photos</h3>
+                  ${teamPhotos.map((photo, index) => renderProjectPhoto(
+                    photo, firstPhotoIndex + index + 1, index === 0 ? 'data-team-slide' : 'data-team-slide hidden'
+                  )).join('')}
+                  ${teamPhotos.length > 1 ? `
                     <div class="testimonial-actions" aria-label="Team photo controls">
                       <button type="button" class="btn btn-secondary btn-sm" data-team-toggle></button>
                       <button type="button" class="btn btn-secondary btn-sm" data-team-next>Next photo</button>
                     </div>` : ''}
-                </div>
+                </section>
               `
                   : ''
               }
