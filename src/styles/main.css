@@ -3057,3 +3057,26 @@ a {
     display: block;
   }
 }
+
+[data-team-slide][hidden] { display: none; }
+[data-team-gallery] .testimonial-actions { margin-top: .75rem; }
+#google-buildathon { margin-top: 2rem; }
+
+.buildathon-photos {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 1rem 0;
+}
+.buildathon-photos a {
+  flex: 0 0 min(80%, 24rem);
+  scroll-snap-align: start;
+}
+.buildathon-photos img, [data-team-slide] .team-photo-trigger img {
+  width: 100%;
+  height: clamp(12rem, 27vw, 20rem);
+  object-fit: contain;
+  border-radius: .75rem;
+  background: #111820;
+}

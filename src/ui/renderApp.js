@@ -1,3 +1,4 @@
+import { sportalyticsSummary, sportalyticsPhotos } from '../data/sportalytics.js';
 import { icon, renderMonogramSVG } from './icons.js';
 import { createModalController } from './lightbox.js';
 
@@ -84,7 +85,8 @@ export function mountPortfolioUI(rootElement, profileData = {}, callbacks = {}) 
   const education = Array.isArray(about?.education) ? about.education : [];
   const passions = Array.isArray(about?.passions) ? about.passions : [];
   const experiences = Array.isArray(profileData?.experience) ? profileData.experience : [];
-  const project = profileData?.featuredProject ?? {};
+  const featured = profileData?.featuredProject ?? {};
+  const project = { ...featured, ...sportalyticsSummary, media: { ...featured.media, photos: sportalyticsPhotos } };
   const certifications = Array.isArray(profileData?.certifications) ? profileData.certifications : [];
   const leadership = profileData?.leadership ?? {};
   const milestones = Array.isArray(leadership?.milestones) ? leadership.milestones : [];
@@ -919,7 +921,6 @@ export function mountPortfolioUI(rootElement, profileData = {}, callbacks = {}) 
                       controls
                       preload="metadata"
                       playsinline
-                      poster="${escapeHtml(projectPhotos[0]?.src || project.media?.poster?.src || '')}"
                     >
                       <source src="${escapeHtml(project.media.video.src)}" type="video/mp4" />
                       Your browser does not support embedded HTML5 video.
@@ -936,12 +937,12 @@ export function mountPortfolioUI(rootElement, profileData = {}, callbacks = {}) 
               ${
                 projectPhotos.length
                   ? `
-                <div class="project-team-photos-grid">
+                <div data-team-gallery>
                   ${projectPhotos
                     .map((photo, idx) => {
                       const galleryIdx = (project.media?.poster?.src ? 1 : 0) + idx;
                       return `
-                        <article class="glass-card team-photo-card">
+                        <article class="glass-card team-photo-card" data-team-slide ${idx ? 'hidden' : ''}>
                           <button
                             type="button"
                             class="media-lightbox-trigger team-photo-trigger"
@@ -963,12 +964,31 @@ export function mountPortfolioUI(rootElement, profileData = {}, callbacks = {}) 
                       `;
                     })
                     .join('')}
+                  ${projectPhotos.length > 1 ? `
+                    <div class="testimonial-actions" aria-label="Team photo controls">
+                      <button type="button" class="btn btn-secondary btn-sm" data-team-toggle></button>
+                      <button type="button" class="btn btn-secondary btn-sm" data-team-next>Next photo</button>
+                    </div>` : ''}
                 </div>
               `
                   : ''
               }
             </div>
           </div>
+
+          <article class="glass-card case-overview-card reveal-up" id="google-buildathon">
+            <span class="mono-label">Google &amp; 65Labs · December 2026</span>
+            <h3 class="pillar-title">Gemini Buildathon · ReturnRight SG</h3>
+            <p class="pillar-text">Christopher Chng and I built ReturnRight SG to help people find nearby beverage container return machines and check their capacity. We used location-based challenges and points to make recycling a little more fun.</p>
+            <div class="buildathon-photos" role="region" aria-label="Buildathon photos" tabindex="0">
+              <a href="./images/buildathon/1.webp"><img src="./images/buildathon/1.webp" alt="Our group at the Buildathon entrance" loading="lazy"></a>
+              <a href="./images/buildathon/2.webp"><img src="./images/buildathon/2.webp" alt="A group photo at the Google office" loading="lazy"></a>
+              <a href="./images/buildathon/3.webp"><img src="./images/buildathon/3.webp" alt="Friends at the Gemini Buildathon" loading="lazy"></a>
+              <a href="./images/buildathon/4.webp"><img src="./images/buildathon/4.webp" alt="Buildathon participants with their event badges" loading="lazy"></a>
+              <a href="./images/buildathon/5.webp"><img src="./images/buildathon/5.webp" alt="Just Build Lah! event slide" loading="lazy"></a>
+              <a href="./images/buildathon/6.webp"><img src="./images/buildathon/6.webp" alt="ReturnRight SG map and return machine details" loading="lazy"></a>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -1751,6 +1771,36 @@ export function mountPortfolioUI(rootElement, profileData = {}, callbacks = {}) 
     });
   });
 
+  const teamGallery = rootElement.querySelector('[data-team-gallery]');
+  const teamSlides = teamGallery?.querySelectorAll('[data-team-slide]');
+  let teamPhotoTimer;
+  if (teamSlides?.length > 1) {
+    let currentPhoto = 0;
+    const toggle = teamGallery.querySelector('[data-team-toggle]');
+
+    function advancePhoto() {
+      teamSlides[currentPhoto].hidden = true;
+      currentPhoto = (currentPhoto + 1) % teamSlides.length;
+      teamSlides[currentPhoto].hidden = false;
+    }
+
+    function setPlaying(playing) {
+      window.clearInterval(teamPhotoTimer);
+      teamPhotoTimer = playing ? window.setInterval(advancePhoto, 5000) : null;
+      toggle.textContent = playing ? 'Pause photos' : 'Play photos';
+    }
+
+    toggle.addEventListener('click', () => setPlaying(teamPhotoTimer === null));
+    teamGallery.querySelector('[data-team-next]').addEventListener('click', () => {
+      setPlaying(false);
+      advancePhoto();
+    });
+    teamGallery.addEventListener('focusin', (event) => {
+      if (event.target.closest('[data-project-media]')) setPlaying(false);
+    });
+    setPlaying(!prefersReducedMotion);
+  }
+
   rootElement.querySelectorAll('[data-project-media]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       const idx = Number(btn.dataset.projectMedia || 0);
@@ -1969,6 +2019,7 @@ export function mountPortfolioUI(rootElement, profileData = {}, callbacks = {}) 
 
   return {
     destroy() {
+      window.clearInterval(teamPhotoTimer);
       window.clearTimeout(typewriterTimer);
       window.clearTimeout(toastTimer);
       window.removeEventListener('scroll', onScrollOrResize);
