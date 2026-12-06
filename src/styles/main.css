@@ -216,13 +216,13 @@ a {
 
 /* Layout Primitives */
 .container {
-  width: min(1220px, calc(100% - 40px));
+  width: min(88rem, calc(100% - clamp(2.5rem, 6vw, 7rem)));
   margin-inline: auto;
 }
 
 .section {
   position: relative;
-  padding: clamp(72px, 9vw, 118px) 0;
+  padding: clamp(3.75rem, 6.5vw, 6.5rem) 0;
 }
 
 .glass-card,
@@ -300,8 +300,8 @@ a {
 }
 
 .section-header {
-  max-width: 760px;
-  margin-bottom: clamp(32px, 4.5vw, 50px);
+  max-width: min(100%, 58rem);
+  margin-bottom: clamp(1.75rem, 3vw, 3rem);
 }
 
 .section-index {
@@ -311,7 +311,7 @@ a {
 
 .section-title {
   margin: 0 0 14px;
-  font-size: clamp(1.85rem, 3.3vw, 2.65rem);
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
   font-weight: 700;
   line-height: 1.16;
   letter-spacing: -0.025em;
@@ -1131,7 +1131,7 @@ a {
 
 .bio-paragraphs p {
   margin: 0;
-  font-size: 0.98rem;
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
   color: var(--text);
 }
 
@@ -1666,7 +1666,7 @@ a {
 }
 
 .bento-caption-text {
-  font-size: 0.8rem;
+  font-size: .9375rem;
   line-height: 1.35;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -1716,7 +1716,7 @@ a {
 
 .compact-exp-summary {
   margin: 0 0 14px;
-  font-size: 0.91rem;
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
   color: var(--text);
 }
 
@@ -1726,7 +1726,7 @@ a {
 }
 
 .highlight-list-compact li {
-  font-size: 0.88rem;
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
 }
 
 /* ==========================================================================
@@ -1754,7 +1754,7 @@ a {
 
 .case-pillars-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
   margin-bottom: 22px;
 }
@@ -1800,7 +1800,7 @@ a {
 
 .pillar-text {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
   color: var(--text);
 }
 
@@ -1906,7 +1906,7 @@ a {
 }
 
 .testimonial-role {
-  font-size: 0.85rem;
+  font-size: .9375rem;
   color: var(--text);
 }
 
@@ -2039,14 +2039,14 @@ a {
 
 .media-card-caption h4 {
   margin: 0 0 4px;
-  font-size: 0.95rem;
+  font-size: 1.125rem;
   font-weight: 700;
   color: var(--heading);
 }
 
 .media-card-caption p {
   margin: 0;
-  font-size: 0.83rem;
+  font-size: .9375rem;
   color: var(--text);
 }
 
@@ -2071,7 +2071,7 @@ a {
 }
 
 .cert-preview-strip {
-  height: 176px;
+  height: clamp(14rem, 22vw, 20rem);
   background: var(--surface-inset);
   border-bottom: 1px solid var(--border-subtle);
   overflow: hidden;
@@ -2091,8 +2091,8 @@ a {
 .cert-thumb-btn img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 18%;
+  object-fit: contain;
+  object-position: center;
   transition: transform 0.4s var(--ease-out);
 }
 
@@ -2175,7 +2175,7 @@ a {
 
 .cert-desc {
   margin: 0 0 16px;
-  font-size: 0.9rem;
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
   color: var(--text);
   flex: 1;
 }
@@ -2265,7 +2265,7 @@ a {
 
 .milestone-desc {
   margin: 0 0 18px;
-  font-size: 0.89rem;
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
   color: var(--text);
 }
 
@@ -3073,10 +3073,56 @@ a {
   flex: 0 0 min(80%, 24rem);
   scroll-snap-align: start;
 }
-.buildathon-photos img, [data-team-slide] .team-photo-trigger img {
+
+.buildathon-photos img {
   width: 100%;
-  height: clamp(12rem, 27vw, 20rem);
+  height: clamp(14rem, 26vw, 23rem);
   object-fit: contain;
-  border-radius: .75rem;
-  background: #111820;
+  background: var(--surface-inset);
+  border-radius: var(--radius-md);
+}
+.team-photo-trigger {
+  aspect-ratio: 3 / 2;
+}
+.team-photo-trigger img {
+  object-fit: contain;
+  object-position: center;
+}
+[data-team-gallery] { min-width: 0; }
+#google-buildathon .pillar-text { max-width: 68ch; }
+#google-buildathon .pillar-title { font-size: clamp(1.4rem, 2.2vw, 2rem); }
+
+@media (min-width: 48rem) {
+  .project-media-layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 2rem);
+    align-items: start;
+  }
+  .media-right-stack { display: contents; }
+  .media-poster-card { grid-column: span 4; }
+  .video-showcase-card { grid-column: span 8; }
+  .media-right-stack > .team-photo-card,
+  [data-team-gallery] { grid-column: span 6; }
+  .poster-trigger { max-height: 33rem; }
+  .buildathon-photos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.75rem, 1.5vw, 1.5rem);
+    overflow: visible;
+  }
+  .buildathon-photos img { height: clamp(13rem, 22vw, 21rem); }
+}
+@media (min-width: 1081px) {
+  .case-pillar-impact { grid-column: 1 / -1; }
+  .kpi-metrics-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 48rem) and (max-width: 1080px) {
+  .about-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .certs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .hero-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seg-tab-btn { min-height: 44px; font-size: .8125rem; }
+  .mono-pill { white-space: normal; }
+  .section-title { overflow-wrap: anywhere; }
 }
